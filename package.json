@@ -1,7 +1,7 @@
 {
     "name": "@moritz-grimm/eslint-config",
     "version": "2.2.0",
-    "description": "My preferred eslint config",
+    "description": "Shareable ESLint config for JavaScript and TypeScript",
     "keywords": [
         "eslint",
         "eslintconfig",

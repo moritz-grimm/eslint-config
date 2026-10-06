@@ -11,7 +11,7 @@ My preferred ESLint config for JavaScript and TypeScript projects.
 - **TypeScript support** with type-checked rules
 - **Stylistic rules** via `@stylistic/eslint-plugin`
 - **ESLint 9 Flat Config** format
-- - **Modular**: Import only what you need
+- **Modular**: Import only what you need
 
 ---
 
