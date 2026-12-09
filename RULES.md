@@ -6,9 +6,10 @@ This document provides a detailed overview of all rules included in `@moritz-gri
 
 ## Module Overview
 
-This config is split into three modules:
+This config is split into four modules:
 
 - **base**: Core JavaScript and TypeScript linting rules
+- **imports**: Import sorting and duplicate detection (via `eslint-plugin-simple-import-sort`)
 - **stylistic**: Code formatting and style rules (via `@stylistic/eslint-plugin`)
 - **typescript**: TypeScript-specific type-checked rules (via `typescript-eslint`)
 
@@ -32,7 +33,7 @@ The following directories are automatically ignored:
 
 ## Base Rules
 
-Core linting rules applicable to both JavaScript and TypeScript files (`**/*.{js,mjs,cjs,ts,mts,cts}`).
+Core linting rules applicable to both JavaScript and TypeScript files (`**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}`).
 
 ### Error Prevention
 
@@ -69,6 +70,10 @@ function getUserName() { }
 ```
 
 **Why?** Consistent naming conventions improve readability and are a fundamental JavaScript convention.
+
+> [!NOTE]
+> The TypeScript config turns this rule off for TypeScript files and uses
+> [`@typescript-eslint/naming-convention`](#typescript-eslintnaming-convention) instead.
 
 ---
 
@@ -111,23 +116,6 @@ function example() {
 
 ---
 
-#### `no-duplicate-imports: "warn"`
-
-**Warn on duplicate imports from the same module.**
-
-```js
-// ⚠️ Warning
-import { a } from "module";
-import { b } from "module";
-
-// ✅ Good
-import { a, b } from "module";
-```
-
-**Why?** Duplicate imports clutter the code and can cause confusion.
-
----
-
 #### `prefer-const: "warn"`
 
 **Prefer `const` over `let` for variables that are never reassigned.**
@@ -143,6 +131,74 @@ console.log(name);
 ```
 
 **Why?** `const` makes code more predictable and prevents accidental reassignment.
+
+---
+
+## Import Rules
+
+Rules for import and export statements, applicable to both JavaScript and TypeScript files (`**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}`).
+
+### Sorting
+
+#### `simple-import-sort/imports: "warn"`
+
+**Sort import statements.**
+
+Imports are grouped into side effect imports, packages and relative imports, with a blank line between the groups. Within each group they are sorted alphabetically.
+
+```js
+// ⚠️ Warning
+import { helper } from "./helper.js";
+import tseslint from "typescript-eslint";
+import js from "@eslint/js";
+
+// ✅ Good
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+
+import { helper } from "./helper.js";
+```
+
+**Why?** A fixed order avoids merge conflicts and makes imports easy to scan.
+
+---
+
+#### `simple-import-sort/exports: "warn"`
+
+**Sort `export ... from` statements.**
+
+```js
+// ⚠️ Warning
+export { b } from "./b.js";
+export { a } from "./a.js";
+
+// ✅ Good
+export { a } from "./a.js";
+export { b } from "./b.js";
+```
+
+---
+
+### Duplicates
+
+#### `no-duplicate-imports: ["warn", { allowSeparateTypeImports: true }]`
+
+**Warn on duplicate imports from the same module, except for a separate `import type`.**
+
+```ts
+// ⚠️ Warning
+import { a } from "module";
+import { b } from "module";
+
+// ✅ Good
+import { a, b } from "module";
+
+// ✅ Also good (type-only import next to a value import)
+import type { A } from "module";
+import { b } from "module";
+```
+
+**Why?** Duplicate imports clutter the code and can cause confusion.
 
 ---
 
@@ -616,6 +672,8 @@ function process(data: string) {
 
 **Warn when function return types are not explicitly defined.**
 
+This is a warning and not an error because type inference is often sufficient.
+
 ```ts
 // ⚠️ Warning
 function calculate(a: number, b: number) {
@@ -628,7 +686,7 @@ function calculate(a: number, b: number): number {
 }
 ```
 
-**Why?** Explicit return types make the code more readable and catch type errors early. However, this is a warning (not an error) because type inference is often sufficient.
+**Why?** Explicit return types make the code more readable and catch type errors early.
 
 ---
 
@@ -748,6 +806,43 @@ const el = document.getElementById("app") as HTMLElement;
 ```
 
 **Why?** Redundant type assertions add noise and can mask actual type issues during refactoring.
+
+---
+
+### Naming
+
+#### `@typescript-eslint/naming-convention`
+
+**Enforce naming conventions depending on the kind of identifier.**
+
+Replaces `camelcase` for TypeScript files, because it can apply different formats to types and values. Properties and imports are not checked because their names often come from external code such as APIs or libraries.
+
+| Identifier                                  | Format                                                  |
+| ------------------------------------------- | ------------------------------------------------------- |
+| Default (functions, parameters, methods, …) | `camelCase`, leading underscore allowed                 |
+| Variables                                   | `camelCase` or `UPPER_CASE`, leading underscore allowed |
+| Classes, interfaces, type aliases, enums    | `PascalCase`                                            |
+| Enum members                                | `PascalCase` or `UPPER_CASE`                            |
+| Properties, imports                         | Not checked                                             |
+
+```ts
+// ⚠️ Warning
+let user_name = "Moritz";
+interface userData { }
+function Get_User(): void { }
+
+// ✅ Good
+const MAX_RETRIES = 3;
+let userName = "Moritz";
+interface UserData { }
+enum Color { Red, DARK_BLUE }
+function getUser(): void { }
+
+// ✅ Also good (properties are not checked)
+const payload = { user_id: 1, "Content-Type": "application/json" };
+```
+
+**Why?** Consistent naming shows at a glance whether an identifier is a type, a constant or a regular value.
 
 ---
 

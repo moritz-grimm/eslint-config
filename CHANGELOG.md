@@ -14,7 +14,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [2.2.0] - 2026-04-19
+## [2.3.0](https://github.com/moritz-grimm/eslint-config/releases/tag/v2.3.0) - 2026-12-09
+
+### Added
+
+- Added the imports config, available as `@moritz-grimm/eslint-config/imports` and included in the default export:
+  - `simple-import-sort/imports` — sorted import statements
+  - `simple-import-sort/exports` — sorted export statements
+  - `no-duplicate-imports` with `allowSeparateTypeImports: true` — moved from the base config, `import type` next to a value import from the same module is no longer reported
+- Added `@typescript-eslint/naming-convention` to the TypeScript config:
+  - `camelCase` by default, leading underscore allowed
+  - `camelCase` or `UPPER_CASE` for variables
+  - `PascalCase` for classes, interfaces, type aliases and enums
+  - `PascalCase` or `UPPER_CASE` for enum members
+  - No check for properties and imports, since their names often come from external code
+- Added `eslint-plugin-simple-import-sort` as a dependency
+
+### Changed
+
+- The base config now applies to `jsx`, `ts`, `mts`, `cts` and `tsx` files as well, so `eqeqeq`, `no-unreachable` and `prefer-const` now report in TypeScript files too
+- `camelcase` is turned off for TypeScript files and replaced by `@typescript-eslint/naming-convention`
+- File patterns are defined once in `configs/files.js` and shared by all configs
+
+## [2.2.0](https://github.com/moritz-grimm/eslint-config/releases/tag/v2.2.0) - 2026-04-19
 
 ### Added
 
@@ -68,7 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.0.2] - 2026-03-08
+## [1.0.2](https://github.com/moritz-grimm/eslint-config/releases/tag/v1.0.2) - 2026-03-08
 
 ### Changed
 
@@ -77,7 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.0.1] - 2026-03-08
+## [1.0.1](https://github.com/moritz-grimm/eslint-config/releases/tag/v1.0.1) - 2026-03-08
 
 ### Changed
 
@@ -85,7 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.0.0] - 2026-03-08
+## [1.0.0](https://github.com/moritz-grimm/eslint-config/releases/tag/v1.0.0) - 2026-03-08
 
 ### Changed
 

@@ -10,6 +10,7 @@ My preferred ESLint config for JavaScript and TypeScript projects.
 
 - **TypeScript support** with type-checked rules
 - **Stylistic rules** via `@stylistic/eslint-plugin`
+- **Import sorting** via `eslint-plugin-simple-import-sort`
 - **ESLint 9 Flat Config** format
 - **Modular**: Import only what you need
 
@@ -47,7 +48,7 @@ This config is modular. You can import everything or only specific parts.
 
 ### Option 1: Full Config (Recommended)
 
-Import all rules (base + stylistic + TypeScript):
+Import all rules (base + imports + stylistic + TypeScript):
 
 ```js
 import eslintConfig from "@moritz-grimm/eslint-config";
@@ -65,6 +66,16 @@ Pick only what you need:
 
 ```js
 import eslintConfig from "@moritz-grimm/eslint-config/base";
+
+export default [
+    ...eslintConfig,
+];
+```
+
+**Import rules** (sorted and deduplicated imports):
+
+```js
+import eslintConfig from "@moritz-grimm/eslint-config/imports";
 
 export default [
     ...eslintConfig,
@@ -133,8 +144,9 @@ For a complete list of all rules and their configuration, see **[RULES.md](RULES
 
 Quick overview:
 
-- **Code Quality:** Strict equality, no unreachable code, prefer `const`, no duplicate imports
-- **TypeScript:** Type-checked linting, `any` warnings, promise handling
+- **Code Quality:** Strict equality, no unreachable code, prefer `const`
+- **Imports:** Sorted imports and exports, no duplicate imports
+- **TypeScript:** Type-checked linting, `any` warnings, promise handling, naming conventions
 - **Code Style:** 4-space indentation, semicolons, double quotes, 1TBS brace style, trailing commas
 
 ---
