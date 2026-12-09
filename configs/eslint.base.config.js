@@ -1,11 +1,13 @@
-import globals from "globals";
 import js from "@eslint/js";
+import globals from "globals";
+
 import ignores from "./eslint.ignores.config.js";
+import { ALL_FILES } from "./files.js";
 
 export default [
     ...ignores,
     {
-        files: [ "**/*.{js,mjs,cjs}" ],
+        files: ALL_FILES,
         ...js.configs.recommended,
         languageOptions: {
             globals: {
@@ -17,7 +19,6 @@ export default [
             "eqeqeq": [ "error", "always" ],
             "no-undef": "error",
             "no-unreachable": "error",
-            "no-duplicate-imports": "warn",
             "prefer-const": "warn",
             "camelcase": "error",
         },

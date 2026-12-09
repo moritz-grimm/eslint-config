@@ -1,5 +1,7 @@
 import stylistic from "@stylistic/eslint-plugin";
+
 import ignores from "./eslint.ignores.config.js";
+import { ALL_FILES } from "./files.js";
 
 export default [
     ...ignores,
@@ -7,7 +9,7 @@ export default [
         plugins: {
             stylistic,
         },
-        files: [ "**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}" ],
+        files: ALL_FILES,
         rules: {
             // Structure
             "stylistic/semi": [ "warn", "always" ],

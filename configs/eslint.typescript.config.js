@@ -1,14 +1,16 @@
 import tseslint from "typescript-eslint";
+
 import ignores from "./eslint.ignores.config.js";
+import { TS_FILES } from "./files.js";
 
 export default [
     ...ignores,
     ...tseslint.configs.recommendedTypeChecked.map(config => ({
         ...config,
-        files: [ "**/*.{ts,mts,cts,tsx}" ],
+        files: TS_FILES,
     })),
     {
-        files: [ "**/*.{ts,mts,cts,tsx}" ],
+        files: TS_FILES,
         languageOptions: {
             parserOptions: {
                 project: true,
@@ -32,6 +34,18 @@ export default [
                     constructors: "no-public",
                 },
             }],
+
+            // Naming
+            "camelcase": "off",
+            "@typescript-eslint/naming-convention": [ "warn",
+                { selector: "default", format: [ "camelCase" ], leadingUnderscore: "allow" },
+                { selector: "variable", format: [ "camelCase", "UPPER_CASE" ], leadingUnderscore: "allow" },
+                { selector: "typeLike", format: [ "PascalCase" ] },
+                { selector: "enumMember", format: [ "PascalCase", "UPPER_CASE" ] },
+                // Names defined by external code (API fields, imported modules) are not ours to choose
+                { selector: "property", format: null },
+                { selector: "import", format: null },
+            ],
         },
     },
 ];
