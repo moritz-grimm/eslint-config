@@ -144,7 +144,7 @@ For a complete list of all rules and their configuration, see **[RULES.md](RULES
 
 Quick overview:
 
-- **Code Quality:** Strict equality, no unreachable code, prefer `const`
+- **Code Quality:** ESLint recommended rules, strict equality, prefer `const`, no `var`, spread and rest syntax over `apply` and `arguments`
 - **Imports:** Sorted imports and exports, no duplicate imports
 - **TypeScript:** Type-checked linting, `any` warnings, promise handling, naming conventions
 - **Code Style:** 4-space indentation, semicolons, double quotes, 1TBS brace style, trailing commas

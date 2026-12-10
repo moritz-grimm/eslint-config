@@ -17,6 +17,10 @@ export default [
             },
         },
         rules: {
+            // Core Rules
+            // typescript-eslint/eslint-recommended raises this to "error"; keep the base config's level
+            "prefer-const": "warn",
+
             // Type Safety
             "@typescript-eslint/no-explicit-any": "warn",
             "@typescript-eslint/no-unsafe-member-access": "warn",

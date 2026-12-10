@@ -132,6 +132,66 @@ console.log(name);
 
 **Why?** `const` makes code more predictable and prevents accidental reassignment.
 
+> [!NOTE]
+> `typescript-eslint/recommendedTypeChecked` raises this rule to `"error"` for TypeScript
+> files. The TypeScript config sets it back to `"warn"`, so the level is the same for all files.
+
+---
+
+#### `no-var: "error"`
+
+**Disallow `var` declarations.**
+
+```js
+// ❌ Bad
+var count = 0;
+
+// ✅ Good
+let count = 0;
+const limit = 10;
+```
+
+**Why?** `var` is function-scoped and can be redeclared, which hides bugs that `let` and `const` catch.
+
+---
+
+#### `prefer-spread: "error"`
+
+**Use spread syntax instead of `.apply()` to pass an array as arguments.**
+
+```js
+// ❌ Bad
+Math.max.apply(null, numbers);
+
+// ✅ Good
+Math.max(...numbers);
+```
+
+**Why?** Spread syntax is shorter and does not need the `this` argument of `.apply()`.
+
+---
+
+#### `prefer-rest-params: "error"`
+
+**Use rest parameters instead of `arguments`.**
+
+```js
+// ❌ Bad
+function sum() {
+    let total = 0;
+    for (let i = 0; i < arguments.length; i++) total += arguments[i];
+    return total;
+}
+
+// ✅ Good
+function sum(...numbers) {
+    return numbers.reduce((total, n) => total + n, 0);
+}
+```
+
+**Why?** `arguments` is not a real array, does not show up in the function signature and refers to
+the enclosing function inside arrow functions.
+
 ---
 
 #### `no-unused-vars: ["warn", { ignoreRestSiblings: true }]`

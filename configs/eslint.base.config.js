@@ -21,6 +21,9 @@ export default [
             "no-unreachable": "error",
             "no-unused-vars": [ "warn", { ignoreRestSiblings: true }],
             "prefer-const": "warn",
+            "no-var": "error",
+            "prefer-spread": "error",
+            "prefer-rest-params": "error",
             "camelcase": "error",
         },
     }];
