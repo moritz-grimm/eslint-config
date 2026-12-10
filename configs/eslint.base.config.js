@@ -8,7 +8,6 @@ export default [
     ...ignores,
     {
         files: ALL_FILES,
-        ...js.configs.recommended,
         languageOptions: {
             globals: {
                 ...globals.browser,
@@ -16,6 +15,7 @@ export default [
             },
         },
         rules: {
+            ...js.configs.recommended.rules,
             "eqeqeq": [ "error", "always" ],
             "no-undef": "error",
             "no-unreachable": "error",

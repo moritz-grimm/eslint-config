@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- The rules from `@eslint/js` recommended are now active. The config spread `js.configs.recommended` next to its own `rules` key, which replaced the preset rules, so only the explicitly listed base rules reported. Projects can see new findings from the 61 recommended rules.
+
 ## [2.3.0](https://github.com/moritz-grimm/eslint-config/releases/tag/v2.3.0) - 2026-12-09
 
 ### Added
