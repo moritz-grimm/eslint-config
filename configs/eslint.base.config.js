@@ -19,6 +19,7 @@ export default [
             "eqeqeq": [ "error", "always" ],
             "no-undef": "error",
             "no-unreachable": "error",
+            "no-unused-vars": [ "warn", { ignoreRestSiblings: true }],
             "prefer-const": "warn",
             "camelcase": "error",
         },

@@ -134,6 +134,34 @@ console.log(name);
 
 ---
 
+#### `no-unused-vars: ["warn", { ignoreRestSiblings: true }]`
+
+**Warn on unused variables, except properties left out of an object via rest destructuring.**
+
+Reported as a warning and not an error, since unused variables are common while code is being written.
+
+```js
+// ⚠️ Warning
+const unusedVariable = 42;
+
+// ✅ Good
+const usedVariable = 42;
+console.log(usedVariable);
+
+// ✅ Also good (password is left out on purpose)
+const { password, ...publicUser } = user;
+return publicUser;
+```
+
+**Why?** Unused variables are often leftovers from refactoring or point to a forgotten use.
+
+> [!NOTE]
+> `typescript-eslint/recommendedTypeChecked` turns this rule off for TypeScript files and uses
+> [`@typescript-eslint/no-unused-vars`](#typescript-eslintno-unused-vars-warn--ignorerestsiblings-true-)
+> instead, with the same options.
+
+---
+
 ## Import Rules
 
 Rules for import and export statements, applicable to both JavaScript and TypeScript files (`**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}`).
@@ -735,9 +763,9 @@ function process(data: { value: string }) {
 
 ---
 
-#### `@typescript-eslint/no-unused-vars: "warn"`
+#### `@typescript-eslint/no-unused-vars: ["warn", { ignoreRestSiblings: true }]`
 
-**Warn on unused variables.**
+**Warn on unused variables, except properties left out of an object via rest destructuring.**
 
 ```ts
 // ⚠️ Warning
@@ -754,10 +782,9 @@ function example(param: string) {
     return param.toUpperCase();
 }
 
-// ✅ Also good (prefix with underscore to indicate intentionally unused)
-function example(_unusedParam: string) {
-    return true;
-}
+// ✅ Also good (password is left out on purpose)
+const { password, ...publicUser } = user;
+return publicUser;
 ```
 
 **Why?** Unused variables clutter the code and may indicate bugs.

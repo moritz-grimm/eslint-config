@@ -25,7 +25,7 @@ export default [
             // Type Hygiene
             "@typescript-eslint/consistent-type-imports": "warn",
             "@typescript-eslint/no-unnecessary-type-assertion": "warn",
-            "@typescript-eslint/no-unused-vars": "warn",
+            "@typescript-eslint/no-unused-vars": [ "warn", { ignoreRestSiblings: true }],
 
             // Explicitness
             "@typescript-eslint/explicit-function-return-type": "warn",
