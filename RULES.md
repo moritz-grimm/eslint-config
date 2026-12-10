@@ -803,6 +803,26 @@ async function fetchData() {
 
 ---
 
+#### `@typescript-eslint/no-misused-spread: "error"`
+
+**Disallow spreading values where the result is not what it looks like.**
+
+```ts
+// ❌ Bad
+const data = { ...fetchUser() };   // Promise: results in {}, missing await
+const copy = { ...userInstance };  // class instance: methods and getters are lost
+const entries = { ...userMap };    // Map: results in {}
+const chars = [ ..."text" ];       // string: splits into characters
+
+// ✅ Good
+const data = { ...await fetchUser() };
+const entries = Object.fromEntries(userMap);
+```
+
+**Why?** These spreads run without an error but silently produce an empty or incomplete result.
+
+---
+
 #### `@typescript-eslint/no-unsafe-member-access: "warn"`
 
 **Warn when accessing properties on values typed as `any`.**

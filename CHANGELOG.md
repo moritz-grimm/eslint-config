@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `no-var: "error"` to the base config
 - Added `prefer-spread: "error"` to the base config
 - Added `prefer-rest-params: "error"` to the base config
+- Added `@typescript-eslint/no-misused-spread: "error"` to the TypeScript config
 
 ### Changed
 
