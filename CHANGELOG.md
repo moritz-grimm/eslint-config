@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `no-unused-vars` is set to `"warn"` instead of the recommended `"error"`, matching `@typescript-eslint/no-unused-vars` in the TypeScript config
+- `no-unused-vars` and `@typescript-eslint/no-unused-vars` no longer report properties left out of an object via rest destructuring (`ignoreRestSiblings: true`)
 - `prefer-const` stays at `"warn"` for TypeScript files, which `typescript-eslint/recommendedTypeChecked` would otherwise raise to `"error"`
 
 ## [2.3.0](https://github.com/moritz-grimm/eslint-config/releases/tag/v2.3.0) - 2026-12-09
