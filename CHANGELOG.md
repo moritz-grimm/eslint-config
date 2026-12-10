@@ -14,18 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [3.0.0](https://github.com/moritz-grimm/eslint-config/releases/tag/v3.0.0) - 2026-12-10
 
-### Fixed
+### Breaking Changes
 
-- The rules from `@eslint/js` recommended are now active. The config spread `js.configs.recommended` next to its own `rules` key, which replaced the preset rules, so only the explicitly listed base rules reported. Projects can see new findings from the 61 recommended rules.
-
-### Added
-
-- Added `no-var: "error"` to the base config
-- Added `prefer-spread: "error"` to the base config
-- Added `prefer-rest-params: "error"` to the base config
-- Added `@typescript-eslint/no-misused-spread: "error"` to the TypeScript config
+- The rules from `@eslint/js` recommended are now active. The config spread `js.configs.recommended` next to its own `rules` key, which replaced the preset rules, so only the explicitly listed base rules reported. Most of the 61 recommended rules are set to `"error"`, so existing projects can see new errors.
+- Added `no-var: "error"` to the base config.
+- Added `prefer-spread: "error"` to the base config.
+- Added `prefer-rest-params: "error"` to the base config.
+- Added `@typescript-eslint/no-misused-spread: "error"` to the TypeScript config.
 
 ### Changed
 
