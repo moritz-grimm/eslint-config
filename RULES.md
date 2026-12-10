@@ -735,6 +735,8 @@ TypeScript-specific rules with type-checking enabled. Requires a `tsconfig.json`
 
 **Warn when using the `any` type.**
 
+Use specific types or `unknown` instead.
+
 ```ts
 // ⚠️ Warning
 function process(data: any) {
@@ -752,7 +754,7 @@ function process(data: string) {
 }
 ```
 
-**Why?** `any` disables type checking and defeats the purpose of TypeScript. Use specific types or `unknown` instead.
+**Why?** `any` disables type checking and defeats the purpose of TypeScript.
 
 ---
 
